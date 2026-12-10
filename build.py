@@ -299,7 +299,7 @@ def shots(lang):
     if not files:
         return ""
     imgs = "\n".join(
-        f'<img src="{href(f"/assets/shots/{lang}/{f.name}")}" alt="" loading="lazy" width="390" height="844">'
+        f'<img src="{href(f"/assets/shots/{lang}/{f.name}")}" alt="" loading="lazy" width="390" height="847">'
         for f in files)
     return f"""<section class="band" id="beelden">
   <div class="wrap"><h2>{esc(T[lang]['shots_h'])}</h2></div>
