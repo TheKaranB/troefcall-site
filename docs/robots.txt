@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /beheer/
 Allow: /
 Sitemap: https://thekaranb.github.io/troefcall-site/sitemap.xml

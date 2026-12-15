@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://sjvqehpqdhetocuhhehk.supabase.co wss://sjvqehpqdhetocuhhehk.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Troefcall admin</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="../assets/troefje.png" alt="" width="32" height="32"> Troefcall admin</div>
+  <nav id="tabs" hidden>
+    <button data-tab="reports">Reports <span id="open-count" class="badge" hidden></span></button>
+    <button data-tab="players">Players</button>
+    <button data-tab="log">Log</button>
+  </nav>
+  <button id="sign-out" class="link" hidden>Sign out</button>
+</header>
+
+<main id="app">
+  <section id="view-login" class="card narrow" hidden>
+    <h1>Sign in</h1>
+    <form id="login-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <details class="first-time">
+      <summary>First time? Create the admin login</summary>
+      <p class="muted">Use an email address you don't play with. After you create it, the
+        account must be made admin in the database before it can open anything here.</p>
+      <form id="signup-form">
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password (at least 12 characters)
+          <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button type="submit">Create login</button>
+      </form>
+    </details>
+    <p id="login-msg" class="msg" role="status"></p>
+  </section>
+
+  <section id="view-2fa" class="card narrow" hidden>
+    <h1>Two-step sign-in</h1>
+    <div id="enroll" hidden>
+      <p>Scan this code with an authenticator app (Google Authenticator, 1Password, Authy…).
+        You only do this once.</p>
+      <img id="qr" alt="QR code for the authenticator app" width="200" height="200">
+      <p class="muted small">Can't scan? Enter this key: <code id="secret"></code></p>
+    </div>
+    <form id="code-form">
+      <label>6-digit code from the app
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button class="primary" type="submit">Continue</button>
+    </form>
+    <p id="code-msg" class="msg" role="status"></p>
+  </section>
+
+  <section id="view-denied" class="card narrow" hidden>
+    <h1>No access</h1>
+    <p>You're signed in as <b id="denied-email"></b>, but this account isn't an admin.</p>
+    <p class="muted">Make it admin in the Supabase SQL editor:<br>
+      <code>SELECT public.adm_grant('<span id="denied-email2"></span>');</code></p>
+    <button id="denied-retry">Check again</button>
+  </section>
+
+  <section id="view-reports" hidden>
+    <div class="bar">
+      <div class="seg">
+        <button data-filter="open" class="on">Open</button>
+        <button data-filter="handled">Handled</button>
+      </div>
+      <button id="reports-refresh" class="link">Refresh</button>
+    </div>
+    <div id="reports-list"></div>
+  </section>
+
+  <section id="view-players" hidden>
+    <form id="search-form" class="bar">
+      <input name="q" type="search" placeholder="Name, email or player id" autocomplete="off">
+      <button class="primary" type="submit">Search</button>
+    </form>
+    <div id="players-list"></div>
+    <div id="player-detail"></div>
+  </section>
+
+  <section id="view-log" hidden>
+    <div id="log-list"></div>
+    <button id="log-more" hidden>Older</button>
+  </section>
+</main>
+
+<dialog id="act-dialog">
+  <form id="act-form" method="dialog">
+    <h2>Take a measure: <span id="act-name"></span></h2>
+    <label>Measure
+      <select name="action">
+        <option value="warning">Warning (nothing changes)</option>
+        <option value="mute">Chat and voice off</option>
+        <option value="no_ranked">No ranked games</option>
+        <option value="suspend">Suspend (no online play or chat)</option>
+        <option value="ban">Ban (no online play or chat, until lifted)</option>
+        <option value="reset_name">Reset name</option>
+        <option value="lift">Lift all running measures</option>
+      </select>
+    </label>
+    <label id="act-days-row">How long
+      <select name="days">
+        <option value="1">1 day</option>
+        <option value="3">3 days</option>
+        <option value="7" selected>7 days</option>
+        <option value="30">30 days</option>
+        <option value="0">Until lifted</option>
+      </select>
+    </label>
+    <label id="act-rule-row">Rule of the terms of use
+      <select name="rule">
+        <option value="6">6 – rules for players (names, messages, cheating, spam)</option>
+        <option value="3">3 – your account (one account, sign-in details)</option>
+        <option value="4">4 – coins and items</option>
+      </select>
+    </label>
+    <label>Reason <span class="muted small">(the player reads this, so write it in their language)</span>
+      <textarea name="reason" rows="3" minlength="5" maxlength="500" required></textarea>
+    </label>
+    <p id="act-reports" class="muted small"></p>
+    <p id="act-msg" class="msg" role="status"></p>
+    <div class="row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button id="act-submit" class="primary" value="ok">Apply</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="coins-dialog">
+  <form id="coins-form" method="dialog">
+    <h2>Coins: <span id="coins-name"></span></h2>
+    <p class="muted">Now: <b id="coins-now"></b> coins.</p>
+    <label>Amount (negative takes coins away)
+      <input name="amount" type="number" min="-10000" max="10000" step="1" required></label>
+    <label>Reason
+      <textarea name="reason" rows="2" minlength="5" maxlength="500" required></textarea></label>
+    <label class="check"><input name="notify" type="checkbox" checked> Tell the player (shows the reason)</label>
+    <p id="coins-msg" class="msg" role="status"></p>
+    <div class="row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button class="primary" value="ok">Apply</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="hide-dialog">
+  <form id="hide-form" method="dialog">
+    <h2>Hide message</h2>
+    <blockquote id="hide-text"></blockquote>
+    <label>Reason <span class="muted small">(the sender reads this)</span>
+      <textarea name="reason" rows="2" minlength="5" maxlength="500" required></textarea></label>
+    <p id="hide-msg" class="msg" role="status"></p>
+    <div class="row end">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button class="primary" value="ok">Hide</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="supabase-2.120.1.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

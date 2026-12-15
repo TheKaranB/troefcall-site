@@ -536,6 +536,8 @@ def main():
     shutil.copytree(ROOT / "src" / "assets", OUT / "assets")
     if (ROOT / "src" / "shots").exists():
         shutil.copytree(ROOT / "src" / "shots", OUT / "assets" / "shots")
+    # Admin page (not linked, not indexed; all power is checked by the database).
+    shutil.copytree(ROOT / "src" / "beheer", OUT / "beheer")
     for lang in ("nl", "en"):
         write(PATHS[lang]["home"], home(lang))
         write(PATHS[lang]["privacy"], privacy(lang))
@@ -550,7 +552,7 @@ def main():
                      for l in ("nl", "en") for k in ("home", "privacy", "terms", "support", "delete"))
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url()}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /beheer/\nAllow: /\nSitemap: {base_url()}/sitemap.xml\n")
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages into", OUT)
 
 
