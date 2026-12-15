@@ -22,6 +22,7 @@
     <button data-tab="send">Send</button>
     <button data-tab="stats">Stats</button>
     <button data-tab="log">Log</button>
+    <button data-tab="account">Account</button>
   </nav>
   <button id="sign-out" class="link" hidden>Sign out</button>
 </header>
@@ -127,6 +128,10 @@
     <div id="stats-body"></div>
   </section>
 
+  <section id="view-account" hidden>
+    <div id="account-body"></div>
+  </section>
+
   <section id="view-log" hidden>
     <div id="log-list"></div>
     <button id="log-more" hidden>Older</button>
@@ -209,5 +214,6 @@
 <script src="supabase-2.120.1.js"></script>
 <script src="admin.js"></script>
 <script src="admin-live.js"></script>
+<script src="admin-tools.js"></script>
 </body>
 </html>

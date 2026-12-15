@@ -59,6 +59,7 @@ const LOG_ACTIONS = {
 };
 const ERRORS = {
   reason_required: 'Write a reason (at least 5 characters).',
+  owner_only: 'Only the owner can do this (you are a moderator).',
   nothing_to_lift: 'There is no running measure to lift.',
   bad_amount: 'Amount must be between -10000 and 10000, and not 0.',
   no_player: 'That player no longer exists.',
@@ -93,7 +94,7 @@ async function rpc(name, args) {
 
 // ── Views and sign-in ───────────────────────────────────────────────────────
 
-const INSIDE = ['reports', 'help', 'players', 'settings', 'events', 'send', 'stats', 'log'];
+const INSIDE = ['reports', 'help', 'players', 'settings', 'events', 'send', 'stats', 'log', 'account'];
 const VIEWS = ['login', '2fa', 'denied', ...INSIDE];
 function show(view) {
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
@@ -127,6 +128,13 @@ async function route() {
     return show('denied');
   }
   if (me.aal !== 'aal2') return startTwoFactor();
+  // Moderators don't see the owner's tabs (the database refuses anyway).
+  window.ADMIN_ROLE = me.role || 'owner';
+  for (const t of ['settings', 'events', 'send']) {
+    const b = document.querySelector(`#tabs [data-tab="${t}"]`);
+    if (b) b.hidden = window.ADMIN_ROLE !== 'owner';
+  }
+  if (window.ADMIN_ROLE !== 'owner' && ['settings', 'events', 'send'].includes(currentTab)) currentTab = 'reports';
   openTab(currentTab);
 }
 
@@ -535,24 +543,15 @@ async function openPlayer(id) {
       p.purchases.map((g) => h('tr', {},
         h('td', {}, when(g.at)), h('td', {}, g.product), h('td', { class: 'num' }, g.coins))),
       'No purchases.')),
-    section('Ranked', h('div', {},
-      p.ranked
-        ? h('p', {}, `Season ${p.ranked.season_id}: ${p.ranked.rp} RP (peak ${p.ranked.peak_rp}), `
-            + `${p.ranked.wins} won of ${p.ranked.matches}, hidden rating ${p.ranked.mmr}.`)
-        : h('p', { class: 'muted' }, 'Never played ranked.'),
-      table(['When', 'Result', '#Humans', '#RP'],
-        p.ranked_results.map((x) => h('tr', {},
-          h('td', {}, when(x.at)),
-          h('td', {}, x.won ? 'won' : 'lost', x.left_early ? ' (left early)' : ''),
-          h('td', { class: 'num' }, x.humans),
-          h('td', { class: 'num' }, `${x.rp_before} → ${x.rp_after}`))),
-        ''))),
+    h('div', { id: 'player-more' }),
     section('Notices sent to the player', table(['When', 'Kind', 'Seen'],
       p.notices.map((n) => h('tr', {},
         h('td', {}, when(n.at)), h('td', {}, n.kind), h('td', {}, n.seen_at ? when(n.seen_at) : 'not yet'))),
       'None.')),
     section('Admin log for this player', logTable(p.log, false)),
   );
+  // Ranked games, account tools (admin-tools.js).
+  if (window.extendPlayer) window.extendPlayer(p);
 }
 
 function stat(label, value) {
@@ -611,7 +610,10 @@ function logTable(rows, withTarget = true) {
       withTarget ? h('td', {}, l.target
         ? h('button', { class: 'link', onclick: () => openPlayer(l.target) }, l.target_name || 'player')
         : (l.target_name || '–')) : null,
-      h('td', {}, LOG_ACTIONS[l.action] || l.action),
+      h('td', {}, LOG_ACTIONS[l.action] || l.action,
+        withTarget && l.action === 'config' && window.restoreSetting
+          ? h('div', {}, h('button', { class: 'link small', onclick: () => window.restoreSetting(l) }, 'Restore old value'))
+          : null),
       h('td', { class: 'small' }, l.reason || ''),
       h('td', { class: 'small' }, logDetail(l)),
       withTarget ? h('td', { class: 'small' }, l.admin) : null,
