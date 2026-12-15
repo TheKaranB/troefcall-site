@@ -34,6 +34,7 @@
       <label>Email <input name="email" type="email" autocomplete="username" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
       <button class="primary" type="submit">Sign in</button>
+      <button class="link small" type="button" id="forgot">Forgot password?</button>
     </form>
     <details class="first-time">
       <summary>First time? Create the admin login</summary>
@@ -47,6 +48,16 @@
       </form>
     </details>
     <p id="login-msg" class="msg" role="status"></p>
+  </section>
+
+  <section id="view-newpass" class="card narrow" hidden>
+    <h1>New password</h1>
+    <form id="newpass-form">
+      <label>New password (at least 12 characters)
+        <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+      <button class="primary" type="submit">Save password</button>
+    </form>
+    <p id="newpass-msg" class="msg" role="status"></p>
   </section>
 
   <section id="view-2fa" class="card narrow" hidden>
@@ -85,6 +96,23 @@
   </section>
 
   <section id="view-players" hidden>
+    <div class="bar wrap" id="players-bar">
+      <div class="seg">
+        <button data-pmode="players" class="on">Players</button>
+        <button data-pmode="families">Families</button>
+      </div>
+      <span class="muted small">Lists:</span>
+      <button class="small" data-list="newest">Newest</button>
+      <button class="small" data-list="reported">Most reported (30 d)</button>
+      <button class="small" data-list="ranked">Top ranked</button>
+      <button class="small" data-list="buyers">Biggest buyers</button>
+      <button class="small" data-list="active">Most active (7 d)</button>
+    </div>
+    <form id="family-form" class="bar" hidden>
+      <input name="q" type="search" placeholder="Family name or code (empty = newest)" autocomplete="off">
+      <button class="primary" type="submit">Search</button>
+    </form>
+    <div id="family-list"></div>
     <form id="search-form" class="bar">
       <input name="q" type="search" placeholder="Name, email or player id" autocomplete="off">
       <button class="primary" type="submit">Search</button>
@@ -133,6 +161,26 @@
   </section>
 
   <section id="view-log" hidden>
+    <form id="log-filter" class="bar wrap">
+      <select name="action" aria-label="Action">
+        <option value="">All actions</option>
+        <option value="warning">Warnings</option><option value="mute">Chat off</option>
+        <option value="no_ranked">No ranked</option><option value="suspend">Suspensions</option>
+        <option value="ban">Bans</option><option value="lift">Lifts</option>
+        <option value="objection">Objections</option><option value="ranked_undo">Ranked undone</option>
+        <option value="coins">Coins</option><option value="give">Items and Plus</option>
+        <option value="config">Settings</option><option value="broadcast">Pushes</option>
+        <option value="delete_account">Deleted accounts</option><option value="export">Exports</option>
+        <option value="family">Families</option><option value="help">Help</option>
+      </select>
+      <input name="text" type="search" placeholder="Name or reason" aria-label="Text">
+      <input name="from" type="date" aria-label="From">
+      <input name="to" type="date" aria-label="To">
+      <input name="target" type="hidden">
+      <span id="log-target" class="chip" hidden></span>
+      <button class="primary" type="submit">Filter</button>
+      <button type="button" id="log-clear" class="link small">Clear</button>
+    </form>
     <div id="log-list"></div>
     <button id="log-more" hidden>Older</button>
   </section>
@@ -215,5 +263,6 @@
 <script src="admin.js"></script>
 <script src="admin-live.js"></script>
 <script src="admin-tools.js"></script>
+<script src="admin-round4.js"></script>
 </body>
 </html>

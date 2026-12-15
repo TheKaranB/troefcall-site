@@ -207,3 +207,37 @@ pre { background: var(--sand); padding: 10px; border-radius: 8px; overflow-x: au
 pre code { background: none; padding: 0; }
 img.qr { display: block; margin: 10px auto; }
 dialog form h2 { margin-top: 0; }
+
+/* Round 4: replay, previews, objections */
+dialog.wide { width: min(1000px, calc(100vw - 24px)); max-height: calc(100vh - 40px); }
+span.pcard {
+  display: inline-block; min-width: 30px; margin: 2px 2px; padding: 2px 5px;
+  border: 1px solid var(--border); border-radius: 6px; background: #fff;
+  font-weight: 800; font-size: .92em; text-align: center; white-space: nowrap;
+}
+span.pcard.red { color: var(--red); }
+span.pcard.black { color: var(--text); }
+span.pcard.trump { background: #fff6d6; border-color: #e0b400; }
+span.pcard.won { outline: 2px solid var(--green); }
+.deal { border-top: 1px solid var(--sand); padding: 8px 0; }
+.deal summary { cursor: pointer; margin-bottom: 6px; }
+.hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.hand { background: var(--sand); border-radius: 10px; padding: 6px 8px; }
+.hand.focus, tr.focus td, th.focus, td.focus { background: #fde9ec; }
+table.tricks td { white-space: nowrap; }
+tr.flag td { background: #fde9ec; }
+.objection { margin-top: 10px; padding: 10px 12px; border: 2px solid var(--red); border-radius: 12px; }
+.bar.wrap { flex-wrap: wrap; }
+.bar.wrap input, .bar.wrap select { width: auto; flex: 1; min-width: 140px; margin: 0; }
+.app-preview { margin: 6px 0 10px; }
+.app-preview .phone { max-width: 360px; background: #fffdf6; border: 1px solid var(--border); border-radius: 18px; padding: 10px; }
+.app-preview .banner {
+  display: flex; gap: 10px; align-items: center; background: #fff; border: 2px solid #f5c518;
+  border-radius: 16px; padding: 10px 12px; font-weight: 800; font-size: .95em;
+}
+.app-preview .banner.warning { border-color: #e07b00; }
+.app-preview .banner.sale { border-color: var(--green); }
+.app-preview .banner .icon { font-size: 1.4em; }
+details.crash { border-top: 1px solid var(--sand); padding: 6px 0; }
+details.crash summary { cursor: pointer; }
+details.crash pre { max-height: 240px; white-space: pre-wrap; }

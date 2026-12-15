@@ -7,12 +7,16 @@
 const SUPABASE_URL = 'https://sjvqehpqdhetocuhhehk.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNqdnFlaHBxZGhldG9jdWhoZWhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyOTA5NTQsImV4cCI6MjEwNjg2Njk1NH0.GQJEtmmEjSs7qUFzMiqDhFSoUYEb_rC7RWf2b2xomeY';
 
+// Came back from a "forgot password" email: after the code step, ask for a
+// new password (read before Supabase cleans up the address).
+let RECOVERY = /type=recovery/.test(location.hash);
+
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     storage: window.sessionStorage, // closing the tab signs you out
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: true, // the "forgot password" link comes back here
   },
 });
 
@@ -95,7 +99,7 @@ async function rpc(name, args) {
 // ── Views and sign-in ───────────────────────────────────────────────────────
 
 const INSIDE = ['reports', 'help', 'players', 'settings', 'events', 'send', 'stats', 'log', 'account'];
-const VIEWS = ['login', '2fa', 'denied', ...INSIDE];
+const VIEWS = ['login', 'newpass', '2fa', 'denied', ...INSIDE];
 function show(view) {
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
   const inside = INSIDE.includes(view);
@@ -128,6 +132,7 @@ async function route() {
     return show('denied');
   }
   if (me.aal !== 'aal2') return startTwoFactor();
+  if (RECOVERY) return show('newpass');
   // Moderators don't see the owner's tabs (the database refuses anyway).
   window.ADMIN_ROLE = me.role || 'owner';
   for (const t of ['settings', 'events', 'send']) {
@@ -194,6 +199,24 @@ $('code-form').addEventListener('submit', async (e) => {
   const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code });
   if (error) return say($('code-msg'), 'That code is not right. Try the newest one.');
   route();
+});
+
+$('forgot').addEventListener('click', async () => {
+  const email = $('login-form').email.value.trim();
+  if (!email) return say($('login-msg'), 'Type your email above first.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + location.pathname });
+  say($('login-msg'), error ? errText(error)
+    : 'If that is an admin login, an email with a link is on its way. The link brings you back here.', !error);
+});
+
+$('newpass-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await sb.auth.updateUser({ password: e.target.password.value });
+  if (error) return say($('newpass-msg'), errText(error));
+  RECOVERY = false;
+  e.target.reset();
+  openTab(currentTab);
 });
 
 $('sign-out').addEventListener('click', async () => {
@@ -333,6 +356,9 @@ function reportRow(r, box) {
     body.append(h('div', { class: 'warn small' },
       'Same network at this table: ',
       r.shared_network.map((l) => `${l.a} + ${l.b}${l.partners ? ' (teammates)' : ''}`).join(', ')));
+  }
+  if (r.ranked && r.room_id && window.openReplay) {
+    body.append(h('button', { class: 'small', onclick: () => window.openReplay(r.room_id, r.reported) }, 'Replay this game'));
   }
   return h('div', { class: 'report' }, box, body);
 }
@@ -628,7 +654,11 @@ async function loadLog(fresh) {
   }
   let rows;
   try {
-    rows = await rpc('admin_log', { p_before: logOldest, p_limit: 100 });
+    // Filters (admin-round4.js adds the bar); none = the plain log.
+    const f = window.logFilters ? window.logFilters() : null;
+    rows = f
+      ? await rpc('admin_log_search', { ...f, p_before: logOldest })
+      : await rpc('admin_log', { p_before: logOldest, p_limit: 100 });
   } catch (err) {
     return box.replaceChildren(h('p', { class: 'msg err' }, errText(err)));
   }
@@ -642,6 +672,7 @@ $('log-more').addEventListener('click', () => loadLog(false));
 // ── Start ───────────────────────────────────────────────────────────────────
 
 sb.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') RECOVERY = true;
   if (event === 'SIGNED_OUT') show('login');
 });
 route();

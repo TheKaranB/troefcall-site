@@ -187,7 +187,9 @@ function rankedCard(p, m) {
       h('td', { class: 'num' }, g.humans),
       h('td', { class: 'num' }, `${g.rp_before} → ${g.rp_after}`),
       h('td', {}, g.shared_network ? h('span', { class: 'warn small' }, 'same network') : null,
-        g.voided ? chip('', 'undone') : null));
+        g.voided ? chip('', 'undone') : null,
+        g.room_id && window.openReplay
+          ? h('button', { class: 'link small', onclick: () => window.openReplay(g.room_id, p.id) }, 'Replay') : null));
   });
   const tournament = m.tournament.filter((t) => t.prize === null);
   const undo = (season) => ask(season ? 'Reset the whole ranked season' : 'Undo the selected games',
