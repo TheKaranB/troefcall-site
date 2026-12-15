@@ -5,7 +5,7 @@
 
 Everything a person may want to change sits at the top: the domain, the
 support email, whether the apps are live in the stores, and the screenshots.
-The privacy policy is read from the app repo (../troefcall/docs/privacy-policy.md)
+The privacy policy and terms are read from the app repo (../troefcall/docs/privacy-policy.md, terms-of-use.md)
 so the site and the store version never drift apart.
 """
 
@@ -21,6 +21,12 @@ APP_REPO = ROOT.parent / "troefcall"
 # ── Settings ────────────────────────────────────────────────────────────────
 DOMAIN = ""  # e.g. "troefcall.nl"; empty = served from GitHub Pages' own address
 SUPPORT_EMAIL = ""  # e.g. "support@troefcall.nl"; empty = point to the in-app Help
+# Who offers Troefcall (privacy policy, terms, footer). Required before launch
+# (GDPR art. 13, Digital Services Act, e-commerce rules). Same values as
+# ../troefcall/lib/legal/legal_info.dart.
+OWNER_NAME = ""     # person or business name
+OWNER_ADDRESS = ""  # postal address (a business address is fine)
+OWNER_KVK = ""      # Chamber of Commerce number, if registered
 STORES_LIVE = False  # True once the app is public in both stores
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.troefcall.app"
 APPSTORE_URL = "https://apps.apple.com/app/id6844076525"
@@ -87,6 +93,9 @@ T = {
         "support": "Hulp en contact",
         "delete": "Account verwijderen",
         "privacy_title": "Privacybeleid",
+        "terms": "Voorwaarden",
+        "terms_title": "Gebruiksvoorwaarden",
+        "pending": "(volgt)",
         "support_title": "Hulp en contact",
         "support_lead": "Vraag, probleem of idee? We lezen alles.",
         "contact_h": "Contact",
@@ -103,7 +112,7 @@ T = {
         "delete_mail_h": "Geen toegang meer tot de app?",
         "delete_mail": "Stuur ons een bericht vanaf het e-mailadres van je account, met als onderwerp \"Account verwijderen\". We verwijderen je account binnen 30 dagen en laten het je weten.",
         "delete_what_h": "Wat wordt er verwijderd",
-        "delete_what": "Je account, e-mailadres, naam, avatar, vrienden, families, ranglijstscores, munten, voortgang, online potjes, pushadres en meldingen die je maakte. Aankoopbewijzen bij RevenueCat worden losgekoppeld van je account. Anonieme gebruiksgegevens zonder naam of e-mailadres blijven maximaal 12 maanden bewaard. Spelers die je meldde, zien nooit wie hen meldde.",
+        "delete_what": "Je account, e-mailadres, naam, avatar, vrienden, families, ranglijstscores, munten, voortgang, online potjes, pushadres en meldingen die je maakte. Ook je gegevens bij RevenueCat (aankoopbewijzen) worden gewist; de App Store en Google Play bewaren hun eigen aankoopgegevens. Gebruiksgegevens zijn niet aan je account gekoppeld en worden na maximaal 12 maanden gewist. Spelers die je meldde, zien nooit wie hen meldde.",
         "back_home": "Terug naar de startpagina",
         "notfound": "Deze pagina bestaat niet (meer).",
         "updated": "Laatst bijgewerkt",
@@ -166,6 +175,9 @@ T = {
         "support": "Help and contact",
         "delete": "Delete account",
         "privacy_title": "Privacy policy",
+        "terms": "Terms",
+        "terms_title": "Terms of use",
+        "pending": "(to follow)",
         "support_title": "Help and contact",
         "support_lead": "A question, a problem or an idea? We read everything.",
         "contact_h": "Contact",
@@ -182,7 +194,7 @@ T = {
         "delete_mail_h": "Can't open the app any more?",
         "delete_mail": "Send us a message from your account's email address with the subject \"Delete account\". We delete your account within 30 days and let you know.",
         "delete_what_h": "What is deleted",
-        "delete_what": "Your account, email address, name, avatar, friends, families, ranking scores, coins, progress, online games, push address and reports you made. Purchase receipts at RevenueCat are unlinked from your account. Anonymous usage data without a name or email address is kept for at most 12 months. Players you reported never see who reported them.",
+        "delete_what": "Your account, email address, name, avatar, friends, families, ranking scores, coins, progress, online games, push address and reports you made. Your data at RevenueCat (purchase receipts) is deleted too; the App Store and Google Play keep their own purchase records. Usage data is not linked to your account and is deleted after at most 12 months. Players you reported never see who reported them.",
         "back_home": "Back to the home page",
         "notfound": "This page doesn't exist (any more).",
         "updated": "Last updated",
@@ -191,8 +203,8 @@ T = {
 
 # Paths per language. Dutch is the main language at the root.
 PATHS = {
-    "nl": {"home": "/", "privacy": "/privacy/", "support": "/hulp/", "delete": "/account-verwijderen/"},
-    "en": {"home": "/en/", "privacy": "/en/privacy/", "support": "/en/support/", "delete": "/en/delete-account/"},
+    "nl": {"home": "/", "privacy": "/privacy/", "terms": "/voorwaarden/", "support": "/hulp/", "delete": "/account-verwijderen/"},
+    "en": {"home": "/en/", "privacy": "/en/privacy/", "terms": "/en/terms/", "support": "/en/support/", "delete": "/en/delete-account/"},
 }
 
 
@@ -281,12 +293,13 @@ def page(lang, key, title, desc, body, main_class=""):
     </div>
     <nav>
       <a href="{href(PATHS[lang]['privacy'])}">{esc(t['privacy'])}</a>
+      <a href="{href(PATHS[lang]['terms'])}">{esc(t['terms'])}</a>
       <a href="{href(PATHS[lang]['support'])}">{esc(t['support'])}</a>
       <a href="{href(PATHS[lang]['delete'])}">{esc(t['delete'])}</a>
       <a href="{href(PATHS[other][key])}" hreflang="{other}">{esc(T[other]['lang_name'])}</a>
     </nav>
   </div>
-  <p class="wrap copy">© {YEAR} Troefcall</p>
+  <p class="wrap copy">© {YEAR} Troefcall{owner_line()}</p>
 </footer>
 </body>
 </html>
@@ -383,46 +396,83 @@ def contact_html(lang):
     return "\n".join(parts)
 
 
-def privacy_sections():
-    src = (APP_REPO / "docs" / "privacy-policy.md").read_text()
+def owner_line():
+    """ · name · address · KvK, as far as filled in."""
+    bits = [esc(b) for b in (OWNER_NAME, OWNER_ADDRESS, f"KvK {OWNER_KVK}" if OWNER_KVK else "") if b]
+    return "".join(f" · {b}" for b in bits)
+
+
+def doc_sections(name):
+    """Reads a legal text from the app repo: (last updated, {lang: markdown})."""
+    src = (APP_REPO / "docs" / name).read_text()
     updated = re.search(r"Last updated: ([^*]+)\*", src).group(1).strip()
     nl = src.split("## Nederlands", 1)[1].split("## English", 1)[0]
     en = src.split("## English", 1)[1]
     return updated, {"nl": nl, "en": en}
 
 
+def fill(text, lang):
+    """Fills [NAAM], [ADRES], [KVK] and [E-MAIL] (already HTML-escaped text)."""
+    pending = T[lang]["pending"]
+    text = text.replace("[NAAM]", esc(OWNER_NAME) or f"Troefcall {pending}")
+    text = text.replace("[ADRES]", esc(OWNER_ADDRESS) or pending)
+    text = text.replace("[KVK]", esc(OWNER_KVK) or pending)
+    if SUPPORT_EMAIL:
+        return text.replace("[E-MAIL]", f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
+    # No address yet: point to the in-app Help instead.
+    help_ = ("Stuur ons een bericht via de app: startscherm &gt; Hulp." if lang == "nl"
+             else "Send us a message in the app: home screen &gt; Help.")
+    text = re.sub(r"(Mail naar|Email) \[E-MAIL\]\.", help_, text)
+    return text.replace("[E-MAIL]", pending)
+
+
 def md_paragraphs(md, lang):
     out = []
     for para in re.split(r"\n\s*\n", md.strip()):
-        para = " ".join(line.strip() for line in para.splitlines()).strip()
-        if not para or para == "---":
+        lines = [line.strip() for line in para.splitlines() if line.strip()]
+        if not lines or lines == ["---"]:
             continue
-        para = esc(para)
-        para = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", para)
-        # The contact line follows the site's settings, not the doc's address.
-        if SUPPORT_EMAIL:
-            para = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>', para)
-        else:
-            para = re.sub(r"(Mail naar|Email) [\w.+-]+@[\w-]+\.[\w.]+\.",
-                          "Stuur ons een bericht via de app: startscherm &gt; Hulp." if lang == "nl"
-                          else "Send us a message in the app: home screen &gt; Help.", para)
-        # Same path the app really has.
-        para = para.replace("Account &gt; Account verwijderen", "Instellingen &gt; Mijn account &gt; Account verwijderen")
-        para = para.replace("Account &gt; Delete account", "Settings &gt; My account &gt; Delete account")
-        out.append(f"<p>{para}</p>")
+        # A paragraph followed by "- item" lines becomes text + a list.
+        text = " ".join(l for l in lines if not l.startswith("- ") and not items_started(lines, l))
+        items, cur = [], None
+        for l in lines:
+            if l.startswith("- "):
+                cur = [l[2:]]
+                items.append(cur)
+            elif cur is not None:
+                cur.append(l)
+        html = fill(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(text)), lang)
+        out.append(f"<p>{html}</p>")
+        if items:
+            lis = "".join(f"<li>{fill(esc(' '.join(i)), lang)}</li>" for i in items)
+            out.append(f"<ul>{lis}</ul>")
     return "\n".join(out)
 
 
-def privacy(lang):
+def items_started(lines, line):
+    """True for a continuation line of a "- item" (it comes after the first item)."""
+    first = next((i for i, l in enumerate(lines) if l.startswith("- ")), None)
+    return first is not None and lines.index(line) > first
+
+
+def legal_page(lang, key, doc, title_key):
     t = T[lang]
-    updated, secs = privacy_sections()
+    updated, secs = doc_sections(doc)
     body = f"""
 <article class="wrap doc">
-  <h1>{esc(t['privacy_title'])}</h1>
+  <h1>{esc(t[title_key])}</h1>
   <p class="meta">{esc(t['updated'])}: {esc(updated)}</p>
   {md_paragraphs(secs[lang], lang)}
 </article>"""
-    return page(lang, "privacy", f"{t['privacy_title']} – Troefcall", t["desc"], body)
+    return page(lang, key, f"{t[title_key]} – Troefcall", t["desc"], body)
+
+
+def privacy(lang):
+    return legal_page(lang, "privacy", "privacy-policy.md", "privacy_title")
+
+
+def terms(lang):
+    return legal_page(lang, "terms", "terms-of-use.md", "terms_title")
 
 
 def support(lang):
@@ -489,6 +539,7 @@ def main():
     for lang in ("nl", "en"):
         write(PATHS[lang]["home"], home(lang))
         write(PATHS[lang]["privacy"], privacy(lang))
+        write(PATHS[lang]["terms"], terms(lang))
         write(PATHS[lang]["support"], support(lang))
         write(PATHS[lang]["delete"], delete(lang))
     (OUT / "404.html").write_text(not_found())
@@ -496,7 +547,7 @@ def main():
     if DOMAIN:
         (OUT / "CNAME").write_text(DOMAIN + "\n")
     urls = "\n".join(f"  <url><loc>{base_url()}{PATHS[l][k]}</loc></url>"
-                     for l in ("nl", "en") for k in ("home", "privacy", "support", "delete"))
+                     for l in ("nl", "en") for k in ("home", "privacy", "terms", "support", "delete"))
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url()}/sitemap.xml\n")
