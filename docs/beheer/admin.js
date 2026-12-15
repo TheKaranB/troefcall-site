@@ -93,10 +93,11 @@ async function rpc(name, args) {
 
 // ── Views and sign-in ───────────────────────────────────────────────────────
 
-const VIEWS = ['login', '2fa', 'denied', 'reports', 'players', 'log'];
+const INSIDE = ['reports', 'help', 'players', 'settings', 'events', 'send', 'stats', 'log'];
+const VIEWS = ['login', '2fa', 'denied', ...INSIDE];
 function show(view) {
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
-  const inside = ['reports', 'players', 'log'].includes(view);
+  const inside = INSIDE.includes(view);
   $('tabs').hidden = !inside;
   $('sign-out').hidden = view === 'login';
   for (const b of document.querySelectorAll('#tabs button')) {
@@ -207,6 +208,8 @@ function openTab(tab) {
     refreshOpenCount();
     $('search-form').q.focus();
   }
+  // The other tabs live in admin-live.js.
+  if (window.LIVE_TABS && window.LIVE_TABS[tab]) window.LIVE_TABS[tab]();
 }
 
 // ── Reports ─────────────────────────────────────────────────────────────────
@@ -592,6 +595,9 @@ function logDetail(l) {
   if (l.action === 'coins') bits.push(`${d.before} → ${d.after}${d.notified === false ? ' (not told)' : ''}`);
   if (d.reports && d.reports.length) bits.push(`${d.reports.length} report(s)`);
   if (d.old) bits.push(`"${d.old}" → "${d.new}"`);
+  if (l.action === 'config') bits.push(`${d.key}${d.after == null ? ' removed (built in again)' : ''}`);
+  if (l.action === 'gift_all') bits.push(`${d.coins} coins to ${d.players} players`);
+  if (l.action === 'event' || l.action === 'event_deleted') bits.push(d.id);
   return bits.join(' · ');
 }
 

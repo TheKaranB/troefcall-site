@@ -152,3 +152,46 @@ dialog::backdrop { background: rgba(20,30,24,.45); }
   .card { padding: 14px; }
   th, td { padding: 5px 6px; }
 }
+
+/* Settings, events, sending */
+.scroll.tall { max-height: 420px; overflow-y: auto; }
+.scroll.tall thead th { position: sticky; top: 0; background: var(--surface); }
+td.num input { width: 90px; margin: 0 0 0 auto; text-align: right; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 12px; max-height: 260px; overflow-y: auto; margin: 6px 0 10px; }
+.checks label.check { margin: 4px 0; }
+.grid.seven { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); }
+.grid label { margin: 6px 0; }
+.override { margin: 6px 0; }
+.override input, .override select { width: auto; flex: 1; min-width: 120px; margin: 0; }
+.push-preview { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.push {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+  background: var(--sand); border-radius: 14px; font-size: .9em; word-break: break-word;
+}
+
+/* Stats */
+.grid.tiles { margin-bottom: 14px; }
+.chart-card h3 { margin: 0; }
+.chart-wrap { position: relative; margin-top: 8px; }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .bar { fill: var(--green); }
+.chart .grid-line { stroke: var(--sand); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 9px; font-family: inherit; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .hit:hover { fill: rgba(35, 128, 58, .08); }
+.tip {
+  position: absolute; top: -6px; transform: translateX(-50%);
+  background: var(--text); color: #fff; font-size: .8em; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px; pointer-events: none; white-space: nowrap;
+}
+.table-view summary { cursor: pointer; color: var(--muted); font-size: .85em; margin-top: 6px; }
+.table-view table { max-width: 280px; }
+
+/* Many tabs: they scroll sideways on a phone instead of widening the page. */
+.top nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.top nav button { white-space: nowrap; flex: none; }
+@media (max-width: 760px) {
+  .top { gap: 6px 12px; padding: 8px 12px; }
+  .top nav { order: 3; flex-basis: 100%; }
+  .chart .axis { font-size: 14px; }
+}
