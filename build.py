@@ -71,7 +71,7 @@ T = {
         "family_sub": "Van kleinkind tot oma: iedereen kan meedoen, en ouders hoeven zich geen zorgen te maken.",
         "family": [
             ("Geen reclame", "Geen filmpjes, geen banners, niets dat je spel onderbreekt."),
-            ("Geen open chat", "Aan tafel alleen vaste reacties en emoji. Blokkeren en melden kan altijd."),
+            ("Geen chat met vreemden", "Aan tafel stuur je kant-en-klare reacties en emoji. Berichten en spraakchat zijn er alleen met familie en vrienden. Blokkeren en melden kan altijd."),
             ("Kinderstand", "Zonder vreemden en zonder de winkel met echt geld."),
             ("Opa & Oma-stand", "Grotere kaarten en letters, en een rustiger tempo."),
             ("Aankopen met een rekensom", "Wie iets wil kopen, krijgt eerst een som voor ouders."),
@@ -153,7 +153,7 @@ T = {
         "family_sub": "From grandchild to grandma: everyone can join in, and parents don't have to worry.",
         "family": [
             ("No ads", "No videos, no banners, nothing that interrupts your game."),
-            ("No open chat", "Only fixed reactions and emoji at the table. Block and report at any time."),
+            ("No chat with strangers", "At the table you send ready-made reactions and emoji. Messages and voice chat are only for family and friends. Block and report at any time."),
             ("Kids mode", "No strangers and no real-money shop."),
             ("Grandparent mode", "Bigger cards and text, and a calmer pace."),
             ("Purchases behind a sum", "Buying anything first asks a sum for parents."),
