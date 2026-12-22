@@ -203,8 +203,8 @@ T = {
 
 # Paths per language. Dutch is the main language at the root.
 PATHS = {
-    "nl": {"home": "/", "privacy": "/privacy/", "terms": "/voorwaarden/", "support": "/hulp/", "delete": "/account-verwijderen/"},
-    "en": {"home": "/en/", "privacy": "/en/privacy/", "terms": "/en/terms/", "support": "/en/support/", "delete": "/en/delete-account/"},
+    "nl": {"home": "/", "privacy": "/privacy/", "terms": "/voorwaarden/", "support": "/hulp/", "delete": "/account-verwijderen/", "open": "/open/"},
+    "en": {"home": "/en/", "privacy": "/en/privacy/", "terms": "/en/terms/", "support": "/en/support/", "delete": "/en/delete-account/", "open": "/en/open/"},
 }
 
 
@@ -512,6 +512,54 @@ def delete(lang):
     return page(lang, "delete", f"{t['delete_title']} – Troefcall", t["desc"], body)
 
 
+# Links shared from the app: /open/#join/CODE, #ref/CODE or #challenge?d=…
+# WhatsApp only makes https links tappable; this page opens the app from one.
+# Everything after the # stays in the browser and never reaches the server.
+OPEN_JS = """
+// A second link in the same tab changes only the part after the #.
+addEventListener('hashchange', function () { location.reload(); });
+(function () {
+  var m = /^#(join|ref)\\/([A-Za-z0-9]{4,8})$/.exec(location.hash);
+  var c = /^#challenge\\?([\\w\\-.~%=&+]{1,300})$/.exec(location.hash);
+  var kind = m ? m[1] : c ? 'challenge' : null;
+  if (!kind) return;
+  var url = 'com.troefcall.app://' + (m ? m[1] + '/' + m[2].toUpperCase() : 'challenge?' + c[1]);
+  document.querySelectorAll('[data-kind]').forEach(function (e) { e.hidden = e.dataset.kind !== kind; });
+  if (m) { var b = document.getElementById('code'); b.textContent = m[2].toUpperCase(); b.hidden = false; }
+  var a = document.getElementById('open');
+  a.href = url;
+  a.hidden = false;
+  var other = document.querySelector('a.lang');
+  if (other) other.href += location.hash;
+})();
+"""
+
+
+def open_app(lang):
+    t = T[lang]
+    nl = lang == "nl"
+    lines = {
+        "none": "Open de app Troefcall op je telefoon." if nl else "Open the Troefcall app on your phone.",
+        "join": "Je bent uitgenodigd voor een potje. Dit is de code van de kamer:" if nl else "You are invited to a game. This is the room code:",
+        "ref": "Speel mee! Met deze code krijgen jullie allebei munten:" if nl else "Come and play! With this code you both get coins:",
+        "challenge": "Iemand daagt je uit voor de puzzel van vandaag. Kun jij beter?" if nl else "Someone challenges you to today's puzzle. Can you do better?",
+    }
+    texts = "\n  ".join(f'<p class="lead-dark" data-kind="{k}"{"" if k == "none" else " hidden"}>{esc(v)}</p>' for k, v in lines.items())
+    title = "Speel mee met Troefcall" if nl else "Come and play Troefcall"
+    body = f"""
+<article class="wrap doc center">
+  <h1>{esc(title)}</h1>
+  {texts}
+  <p id="code" hidden style="font-size:44px;font-weight:900;letter-spacing:.15em;margin:.3em 0"></p>
+  <p><a id="open" class="button" href="#" hidden>Open Troefcall</a></p>
+  <p>{"Heb je de app nog niet? Hij is gratis." if nl else "Don't have the app yet? It's free."}</p>
+  {store_buttons(t, center=True)}
+</article>
+<script>{OPEN_JS}</script>"""
+    return page(lang, "open", f"{title} 🃏", t["desc"], body).replace(
+        "<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+
+
 def not_found():
     body = f"""
 <article class="wrap doc center">
@@ -544,6 +592,7 @@ def main():
         write(PATHS[lang]["terms"], terms(lang))
         write(PATHS[lang]["support"], support(lang))
         write(PATHS[lang]["delete"], delete(lang))
+        write(PATHS[lang]["open"], open_app(lang))
     (OUT / "404.html").write_text(not_found())
     (OUT / ".nojekyll").write_text("")
     if DOMAIN:

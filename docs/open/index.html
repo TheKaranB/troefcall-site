@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speel mee met Troefcall 🃏</title>
+<meta name="description" content="Speel Troefcall, het Surinaamse kaartspel, tegen de computer, samen op één telefoon of online met familie. Gratis, zonder reclame, voor Android en iPhone.">
+<meta name="theme-color" content="#1F7A3A">
+<link rel="canonical" href="https://thekaranb.github.io/troefcall-site/open/">
+<link rel="alternate" hreflang="nl" href="https://thekaranb.github.io/troefcall-site/open/">
+<link rel="alternate" hreflang="en" href="https://thekaranb.github.io/troefcall-site/en/open/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speel mee met Troefcall 🃏">
+<meta property="og:description" content="Speel Troefcall, het Surinaamse kaartspel, tegen de computer, samen op één telefoon of online met familie. Gratis, zonder reclame, voor Android en iPhone.">
+<meta property="og:image" content="https://thekaranb.github.io/troefcall-site/assets/og-nl.png">
+<meta property="og:url" content="https://thekaranb.github.io/troefcall-site/open/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/troefcall-site/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/troefcall-site/assets/apple-touch-icon.png">
+<link rel="preload" href="/troefcall-site/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/troefcall-site/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/troefcall-site/"><img src="/troefcall-site/assets/favicon-32.png" width="32" height="32" alt=""><span>Troefcall</span></a>
+    <nav class="links"></nav>
+    <a class="lang" href="/troefcall-site/en/open/" hreflang="en" lang="en">EN</a>
+  </div>
+</header>
+<main class="">
+
+<article class="wrap doc center">
+  <h1>Speel mee met Troefcall</h1>
+  <p class="lead-dark" data-kind="none">Open de app Troefcall op je telefoon.</p>
+  <p class="lead-dark" data-kind="join" hidden>Je bent uitgenodigd voor een potje. Dit is de code van de kamer:</p>
+  <p class="lead-dark" data-kind="ref" hidden>Speel mee! Met deze code krijgen jullie allebei munten:</p>
+  <p class="lead-dark" data-kind="challenge" hidden>Iemand daagt je uit voor de puzzel van vandaag. Kun jij beter?</p>
+  <p id="code" hidden style="font-size:44px;font-weight:900;letter-spacing:.15em;margin:.3em 0"></p>
+  <p><a id="open" class="button" href="#" hidden>Open Troefcall</a></p>
+  <p>Heb je de app nog niet? Hij is gratis.</p>
+  <div class="stores center"><span class="store soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 4.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Binnenkort</small><b>App Store</b></span></span><span class="store soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 11.6 3.6 21.4c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.2-3.4 3.4 3.4 3.4 3.9-2.2c1.1-.6 1.1-1.8 0-2.4z"/><path fill="#EA4335" d="M3.6 21.4c.3.2.8.2 1.3-.1l11.9-6.3-3.4-3.4z"/><path fill="#4285F4" d="M4.9 1.9c-.5-.3-1-.3-1.3-.1l9.8 9.8 3.4-3.4z"/></svg><span><small>Binnenkort</small><b>Google Play</b></span></span></div>
+</article>
+<script>
+// A second link in the same tab changes only the part after the #.
+addEventListener('hashchange', function () { location.reload(); });
+(function () {
+  var m = /^#(join|ref)\/([A-Za-z0-9]{4,8})$/.exec(location.hash);
+  var c = /^#challenge\?([\w\-.~%=&+]{1,300})$/.exec(location.hash);
+  var kind = m ? m[1] : c ? 'challenge' : null;
+  if (!kind) return;
+  var url = 'com.troefcall.app://' + (m ? m[1] + '/' + m[2].toUpperCase() : 'challenge?' + c[1]);
+  document.querySelectorAll('[data-kind]').forEach(function (e) { e.hidden = e.dataset.kind !== kind; });
+  if (m) { var b = document.getElementById('code'); b.textContent = m[2].toUpperCase(); b.hidden = false; }
+  var a = document.getElementById('open');
+  a.href = url;
+  a.hidden = false;
+  var other = document.querySelector('a.lang');
+  if (other) other.href += location.hash;
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">Troefcall</p>
+      <p>Het Surinaamse troefspel voor de hele familie.</p>
+    </div>
+    <nav>
+      <a href="/troefcall-site/privacy/">Privacy</a>
+      <a href="/troefcall-site/voorwaarden/">Voorwaarden</a>
+      <a href="/troefcall-site/hulp/">Hulp en contact</a>
+      <a href="/troefcall-site/account-verwijderen/">Account verwijderen</a>
+      <a href="/troefcall-site/en/open/" hreflang="en">English</a>
+    </nav>
+  </div>
+  <p class="wrap copy">© 2026 Troefcall</p>
+</footer>
+</body>
+</html>
