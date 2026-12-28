@@ -1,4 +1,4 @@
-// Troefcall admin page. Every power lives in the database (admin_* functions
+// Troefje admin page. Every power lives in the database (admin_* functions
 // check admin + two-factor); this page only shows and asks.
 // Player text (names, notes, chat) is always put in the page as text, never
 // as HTML: see h().

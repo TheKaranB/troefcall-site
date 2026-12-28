@@ -1,4 +1,4 @@
-// Troefcall admin, round 4: game replays and partner stats, crashes and app
+// Troefje admin, round 4: game replays and partner stats, crashes and app
 // versions, objections, give an item or Plus, families, lists and log
 // filters, chat quick messages, seasons and prizes, banner previews.
 // Uses helpers from admin.js, admin-live.js and admin-tools.js.
@@ -136,7 +136,7 @@ async function shopItems() {
 function giftsCard(p, more) {
   const gift = more.plus_gift_until && new Date(more.plus_gift_until) > new Date();
   return section('Give',
-    h('p', { class: 'muted small' }, 'For compensation, a giveaway or a tester. The player sees it as a gift from Troefcall.'
+    h('p', { class: 'muted small' }, 'For compensation, a giveaway or a tester. The player sees it as a gift from Troefje.'
       + (gift ? ` Given Plus runs until ${when(more.plus_gift_until)}.` : '')),
     h('div', { class: 'actions' },
       h('button', {

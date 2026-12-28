@@ -1,6 +1,6 @@
-# Troefcall website
+# Troefje website
 
-Static site for Troefcall, served by GitHub Pages from `docs/`.
+Static site for Troefje, served by GitHub Pages from `docs/`.
 
 - Edit text and settings at the top of `build.py` (domain, support email,
   stores live), styles in `src/assets/site.css`, screenshots in

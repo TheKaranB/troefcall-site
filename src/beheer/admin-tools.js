@@ -1,4 +1,4 @@
-// Troefcall admin: player tools (ranked undo, rename, objection, export,
+// Troefje admin: player tools (ranked undo, rename, objection, export,
 // delete), the Account tab (authenticators, admins), filter words, test
 // push, revenue and restoring a setting from the log.
 // Uses helpers from admin.js and admin-live.js.
@@ -133,13 +133,13 @@ async function exportPlayer(p, btn) {
 }
 
 function deleteEmail(name, reason) {
-  const nl = `Hallo ${name},\n\nWe hebben je Troefcall-account verwijderd.\n\nWaarom: ${reason}\n\n`
+  const nl = `Hallo ${name},\n\nWe hebben je Troefje-account verwijderd.\n\nWaarom: ${reason}\n\n`
     + 'Dit besluit is genomen door een mens, volgens regel 7 van de gebruiksvoorwaarden. '
     + 'Ben je het er niet mee eens? Antwoord op deze e-mail; we kijken er binnen 14 dagen naar. '
-    + 'Je kunt ook naar de rechter.\n\nGroet,\nTroefcall';
-  const en = `Hello ${name},\n\nWe have deleted your Troefcall account.\n\nWhy: ${reason}\n\n`
+    + 'Je kunt ook naar de rechter.\n\nGroet,\nTroefje';
+  const en = `Hello ${name},\n\nWe have deleted your Troefje account.\n\nWhy: ${reason}\n\n`
     + 'This decision was made by a person, under rule 7 of the terms of use. '
-    + 'Disagree? Reply to this email; we look at it within 14 days. You can also go to court.\n\nRegards,\nTroefcall';
+    + 'Disagree? Reply to this email; we look at it within 14 days. You can also go to court.\n\nRegards,\nTroefje';
   return `${nl}\n\n---\n\n${en}`;
 }
 
@@ -165,7 +165,7 @@ function deletePlayer(p) {
               h('p', {}, 'Send them the reason (the law asks for it). Their app can no longer show it.'),
               h('p', {}, h('a', {
                 class: 'button-link',
-                href: `mailto:${encodeURIComponent(res.email || '')}?subject=${encodeURIComponent('Je Troefcall-account / Your Troefcall account')}`
+                href: `mailto:${encodeURIComponent(res.email || '')}?subject=${encodeURIComponent('Je Troefje-account / Your Troefje account')}`
                   + `&body=${encodeURIComponent(deleteEmail(res.name || '', f.reason.value))}`,
               }, `Write the email to ${res.email || '(no email)'}`)))
           : h('p', { class: 'muted' }, 'If they asked by email, reply that it is done.')));

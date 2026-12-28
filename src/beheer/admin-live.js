@@ -1,4 +1,4 @@
-// Troefcall admin: Help inbox, settings, events, sending, statistics.
+// Troefje admin: Help inbox, settings, events, sending, statistics.
 // Uses the helpers from admin.js (h, rpc, say, when, day, $, chip, errText).
 'use strict';
 
@@ -593,7 +593,7 @@ async function loadSend() {
           h('td', {}, when(x.created_at)), h('td', {}, x.title_nl),
           h('td', { class: 'num' }, x.started_at ? x.sent : 'not sent'), h('td', { class: 'num' }, x.failed)))))) : null),
     section('Coins for everyone',
-      h('p', { class: 'muted small' }, 'For example after an outage or on a holiday. Players see it as a gift from Troefcall with your message. Once a day at most.'),
+      h('p', { class: 'muted small' }, 'For example after an outage or on a holiday. Players see it as a gift from Troefje with your message. Once a day at most.'),
       h('div', { class: 'grid' }, field('Coins each', coins), field('Who', days)),
       field('Message (players see this)', gmsgText),
       h('div', { class: 'actions' }, h('button', {

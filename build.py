@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Troefcall website into docs/ (served by GitHub Pages).
+"""Builds the Troefje website into docs/ (served by GitHub Pages).
 
     python3 build.py
 
@@ -21,7 +21,7 @@ APP_REPO = ROOT.parent / "troefcall"
 # ── Settings ────────────────────────────────────────────────────────────────
 DOMAIN = ""  # e.g. "troefcall.nl"; empty = served from GitHub Pages' own address
 SUPPORT_EMAIL = ""  # e.g. "support@troefcall.nl"; empty = point to the in-app Help
-# Who offers Troefcall (privacy policy, terms, footer). Required before launch
+# Who offers Troefje (privacy policy, terms, footer). Required before launch
 # (GDPR art. 13, Digital Services Act, e-commerce rules). Same values as
 # ../troefcall/lib/legal/legal_info.dart.
 OWNER_NAME = ""     # person or business name
@@ -37,15 +37,15 @@ YEAR = 2026
 T = {
     "nl": {
         "lang_name": "Nederlands",
-        "title": "Troefcall – het Surinaamse troefspel voor de hele familie",
-        "desc": "Speel Troefcall, het Surinaamse kaartspel, tegen de computer, samen op één telefoon of online met familie. Gratis, zonder reclame, voor Android en iPhone.",
+        "title": "Troefje – Surinaamse Troefcall voor de hele familie",
+        "desc": "Met Troefje speel je Troefcall, het Surinaamse kaartspel, tegen de computer, samen op één telefoon of online met familie. Gratis, zonder reclame, voor Android en iPhone.",
         "nav_play": "Zo speel je",
         "nav_features": "Wat zit erin",
         "nav_family": "Voor de familie",
         "nav_faq": "Vragen",
         "kicker": "Gratis kaartspel · Android en iPhone",
         "h1": "Het Surinaamse troefspel, voor de hele familie.",
-        "lead": "Troefcall ligt op elke Surinaamse verjaardag op tafel. Nu speel je het ook op je telefoon: tegen de computer, samen op één telefoon, of online met de familie, waar ze ook wonen.",
+        "lead": "Troefcall ligt op elke Surinaamse verjaardag op tafel. Met Troefje speel je het nu ook op je telefoon: tegen de computer, samen op één telefoon, of online met de familie, waar ze ook wonen.",
         "no_ads": "Geen reclame",
         "soon": "Binnenkort",
         "get_on": "Download in de",
@@ -79,7 +79,7 @@ T = {
         ],
         "faq_h": "Veelgestelde vragen",
         "faq": [
-            ("Is Troefcall gratis?", "Ja. Je kunt alles spelen zonder te betalen. Wie wil, koopt munten voor extra kleding en kaartruggen, of Troefcall Plus. Er is geen reclame."),
+            ("Is Troefje gratis?", "Ja. Je kunt alles spelen zonder te betalen. Wie wil, koopt munten voor extra kleding en kaartruggen, of Troefje Plus. Er is geen reclame."),
             ("Hoe speel ik online met familie?", "Kies \"Online met familie\", maak een kamer en deel de code of de QR-code. Lege plekken speelt de computer. Familie ver weg? Kies \"Spelen op eigen tempo\": iedereen speelt wanneer het uitkomt."),
             ("Heb ik een account nodig?", "Zonder account speel je gewoon tegen de computer of samen op één telefoon. Met een account speel je online, bewaar je je voortgang op al je toestellen en doe je mee met families, toernooien en de competitie."),
             ("In welke talen is de app?", "Nederlands en Engels. De app volgt de taal van je telefoon; je kunt het wisselen in Instellingen."),
@@ -102,10 +102,10 @@ T = {
         "contact_app": "In de app: tik op het startscherm op Hulp > Stuur ons een bericht. Je bericht komt direct bij ons binnen.",
         "contact_mail": "Liever mailen?",
         "delete_title": "Account verwijderen",
-        "delete_lead": "Je kunt je Troefcall-account en alles wat erbij hoort op elk moment laten verwijderen.",
+        "delete_lead": "Je kunt je Troefje-account en alles wat erbij hoort op elk moment laten verwijderen.",
         "delete_app_h": "Zelf in de app (direct)",
         "delete_app_steps": [
-            "Open Troefcall en ga naar Instellingen.",
+            "Open Troefje en ga naar Instellingen.",
             "Tik op \"Mijn account (uitloggen, verwijderen)\".",
             "Tik op \"Account verwijderen\" en bevestig.",
         ],
@@ -119,15 +119,15 @@ T = {
     },
     "en": {
         "lang_name": "English",
-        "title": "Troefcall – the Surinamese trump card game for the whole family",
-        "desc": "Play Troefcall, the Surinamese card game, against the computer, together on one phone or online with family. Free, no ads, for Android and iPhone.",
+        "title": "Troefje – Surinamese Troefcall for the whole family",
+        "desc": "With Troefje you play Troefcall, the Surinamese card game, against the computer, together on one phone or online with family. Free, no ads, for Android and iPhone.",
         "nav_play": "How to play",
         "nav_features": "What's inside",
         "nav_family": "For families",
         "nav_faq": "Questions",
         "kicker": "Free card game · Android and iPhone",
         "h1": "The Surinamese trump game, for the whole family.",
-        "lead": "Troefcall is on the table at every Surinamese birthday party. Now you can play it on your phone too: against the computer, together on one phone, or online with family, wherever they live.",
+        "lead": "Troefcall is on the table at every Surinamese birthday party. With Troefje you can now play it on your phone too: against the computer, together on one phone, or online with family, wherever they live.",
         "no_ads": "No ads",
         "soon": "Coming soon",
         "get_on": "Download on the",
@@ -161,7 +161,7 @@ T = {
         ],
         "faq_h": "Common questions",
         "faq": [
-            ("Is Troefcall free?", "Yes. You can play everything without paying. If you like, you can buy coins for extra outfits and card backs, or Troefcall Plus. There are no ads."),
+            ("Is Troefje free?", "Yes. You can play everything without paying. If you like, you can buy coins for extra outfits and card backs, or Troefje Plus. There are no ads."),
             ("How do I play online with family?", "Choose \"Online with family\", make a room and share the code or QR code. The computer fills empty seats. Family far away? Choose \"Play at your own pace\": everyone plays when it suits them."),
             ("Do I need an account?", "Without an account you can play the computer or together on one phone. With one you play online, keep your progress on all your devices, and join families, tournaments and ranked play."),
             ("Which languages?", "Dutch and English. The app follows your phone's language; you can switch in Settings."),
@@ -184,10 +184,10 @@ T = {
         "contact_app": "In the app: on the home screen tap Help > Send us a message. Your message reaches us straight away.",
         "contact_mail": "Prefer email?",
         "delete_title": "Delete your account",
-        "delete_lead": "You can have your Troefcall account and everything with it deleted at any time.",
+        "delete_lead": "You can have your Troefje account and everything with it deleted at any time.",
         "delete_app_h": "Yourself in the app (immediately)",
         "delete_app_steps": [
-            "Open Troefcall and go to Settings.",
+            "Open Troefje and go to Settings.",
             "Tap \"My account (sign out, delete)\".",
             "Tap \"Delete account\" and confirm.",
         ],
@@ -276,7 +276,7 @@ def page(lang, key, title, desc, body, main_class=""):
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{href(PATHS[lang]['home'])}"><img src="{href('/assets/favicon-32.png')}" width="32" height="32" alt=""><span>Troefcall</span></a>
+    <a class="brand" href="{href(PATHS[lang]['home'])}"><img src="{href('/assets/favicon-32.png')}" width="32" height="32" alt=""><span>Troefje</span></a>
     <nav class="links">{nav}</nav>
     <a class="lang" href="{href(PATHS[other][key])}" hreflang="{other}" lang="{other}">{'EN' if other == 'en' else 'NL'}</a>
   </div>
@@ -288,7 +288,7 @@ def page(lang, key, title, desc, body, main_class=""):
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <div>
-      <p class="foot-brand">Troefcall</p>
+      <p class="foot-brand">Troefje</p>
       <p>{esc(t['footer_tag'])}</p>
     </div>
     <nav>
@@ -299,7 +299,7 @@ def page(lang, key, title, desc, body, main_class=""):
       <a href="{href(PATHS[other][key])}" hreflang="{other}">{esc(T[other]['lang_name'])}</a>
     </nav>
   </div>
-  <p class="wrap copy">© {YEAR} Troefcall{owner_line()}</p>
+  <p class="wrap copy">© {YEAR} Troefje{owner_line()}</p>
 </footer>
 </body>
 </html>
@@ -414,7 +414,7 @@ def doc_sections(name):
 def fill(text, lang):
     """Fills [NAAM], [ADRES], [KVK] and [E-MAIL] (already HTML-escaped text)."""
     pending = T[lang]["pending"]
-    text = text.replace("[NAAM]", esc(OWNER_NAME) or f"Troefcall {pending}")
+    text = text.replace("[NAAM]", esc(OWNER_NAME) or f"Troefje {pending}")
     text = text.replace("[ADRES]", esc(OWNER_ADDRESS) or pending)
     text = text.replace("[KVK]", esc(OWNER_KVK) or pending)
     if SUPPORT_EMAIL:
@@ -464,7 +464,7 @@ def legal_page(lang, key, doc, title_key):
   <p class="meta">{esc(t['updated'])}: {esc(updated)}</p>
   {md_paragraphs(secs[lang], lang)}
 </article>"""
-    return page(lang, key, f"{t[title_key]} – Troefcall", t["desc"], body)
+    return page(lang, key, f"{t[title_key]} – Troefje", t["desc"], body)
 
 
 def privacy(lang):
@@ -489,7 +489,7 @@ def support(lang):
   <div class="faq">{faq}</div>
   <p><a href="{href(PATHS[lang]['delete'])}">{esc(t['delete'])}</a> · <a href="{href(PATHS[lang]['privacy'])}">{esc(t['privacy_title'])}</a></p>
 </article>"""
-    return page(lang, "support", f"{t['support_title']} – Troefcall", t["desc"], body)
+    return page(lang, "support", f"{t['support_title']} – Troefje", t["desc"], body)
 
 
 def delete(lang):
@@ -509,7 +509,7 @@ def delete(lang):
   <h2>{esc(t['delete_what_h'])}</h2>
   <p>{esc(t['delete_what'])}</p>
 </article>"""
-    return page(lang, "delete", f"{t['delete_title']} – Troefcall", t["desc"], body)
+    return page(lang, "delete", f"{t['delete_title']} – Troefje", t["desc"], body)
 
 
 # Links shared from the app: /open/#join/CODE, #ref/CODE or #challenge?d=…
@@ -539,19 +539,19 @@ def open_app(lang):
     t = T[lang]
     nl = lang == "nl"
     lines = {
-        "none": "Open de app Troefcall op je telefoon." if nl else "Open the Troefcall app on your phone.",
+        "none": "Open de app Troefje op je telefoon." if nl else "Open the Troefje app on your phone.",
         "join": "Je bent uitgenodigd voor een potje. Dit is de code van de kamer:" if nl else "You are invited to a game. This is the room code:",
         "ref": "Speel mee! Met deze code krijgen jullie allebei munten:" if nl else "Come and play! With this code you both get coins:",
         "challenge": "Iemand daagt je uit voor de puzzel van vandaag. Kun jij beter?" if nl else "Someone challenges you to today's puzzle. Can you do better?",
     }
     texts = "\n  ".join(f'<p class="lead-dark" data-kind="{k}"{"" if k == "none" else " hidden"}>{esc(v)}</p>' for k, v in lines.items())
-    title = "Speel mee met Troefcall" if nl else "Come and play Troefcall"
+    title = "Speel mee in Troefje" if nl else "Come and play in Troefje"
     body = f"""
 <article class="wrap doc center">
   <h1>{esc(title)}</h1>
   {texts}
   <p id="code" hidden style="font-size:44px;font-weight:900;letter-spacing:.15em;margin:.3em 0"></p>
-  <p><a id="open" class="button" href="#" hidden>Open Troefcall</a></p>
+  <p><a id="open" class="button" href="#" hidden>Open Troefje</a></p>
   <p>{"Heb je de app nog niet? Hij is gratis." if nl else "Don't have the app yet? It's free."}</p>
   {store_buttons(t, center=True)}
 </article>
@@ -567,7 +567,7 @@ def not_found():
   <p>{esc(T['nl']['notfound'])} / {esc(T['en']['notfound'])}</p>
   <p><a class="button" href="{href('/')}">{esc(T['nl']['back_home'])}</a></p>
 </article>"""
-    return page("nl", "home", "404 – Troefcall", T["nl"]["desc"], body)
+    return page("nl", "home", "404 – Troefje", T["nl"]["desc"], body)
 
 
 def write(path, text):
